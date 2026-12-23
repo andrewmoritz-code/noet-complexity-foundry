@@ -19,6 +19,10 @@ on:
         default: "60"
         type: string
 
+permissions:
+  contents: write
+  actions: write
+
 jobs:
   mcsp-orbit-sieve:
     if: ${{ github.event.inputs.experiment_lane == '' || github.event.inputs.experiment_lane == 'all' || github.event.inputs.experiment_lane == 'mcsp_5bit_sieve' }}
@@ -28,19 +32,20 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile Bare-Metal C Orbit Sieve (-O3)
         run: gcc -O3 -march=native -Wall src/mcsp_foundry.c -o mcsp_foundry
-      - name: Run Exact 4-Bit Catalog (65,536 -> 222 NPN Orbits)
-        run: ./mcsp_foundry --mode 4bit benchmarks/orbits_4bit.json
-      - name: Run Full 5-Bit 512 MiB Bitset Sieve (4,294,967,296 -> 616,126 NPN Orbits)
+      - name: Run Exact 4-Bit & 5-Bit Orbit Sieves
         run: |
+          ./mcsp_foundry --mode 4bit benchmarks/orbits_4bit.json
           ./mcsp_foundry --mode 5bit-sieve orbits_5bit.csv
-          wc -l orbits_5bit.csv
+          echo $(( $(wc -l < orbits_5bit.csv) - 1 )) > orbits_5bit_count.txt
           zstd -19 orbits_5bit.csv -o orbits_5bit.csv.zst
-      - name: Upload Compressed 5-Bit Orbit Catalog
+      - name: Stage Temporary MCSP Summary
         uses: actions/upload-artifact@v4
         with:
-          name: mcsp-5bit-npn-orbits
+          name: _tmp-mcsp-summary
+          retention-days: 1
           path: |
             benchmarks/orbits_4bit.json
+            orbits_5bit_count.txt
             orbits_5bit.csv.zst
 
   solitaire-kissat-shards:
@@ -61,22 +66,26 @@ jobs:
       - name: Compile & Solve Wild vs. Quiet-13 Solitaire Round-Trip Shard ${{ matrix.shard }}
         run: |
           NVARS="${{ github.event.inputs.vars_count || '60' }}"
-          mkdir -p results_shard_${{ matrix.shard }}
+          mkdir -p "results_shard_${{ matrix.shard }}"
           for MODE in wild quiet13; do
             python3 scripts/solitaire_gadget_compiler.py \
               --vars "$NVARS" --alpha 4.267 --mode "$MODE" \
               --seed $((1000 + ${{ matrix.shard }})) \
-              --out-deal "results_shard_${{ matrix.shard }}/${MODE}_deal.json" \
-              --out-cnf "results_shard_${{ matrix.shard }}/${MODE}_roundtrip.cnf"
+              --out-deal "/tmp/${MODE}_deal.json" \
+              --out-cnf "/tmp/${MODE}_roundtrip.cnf"
+            if [ "${{ matrix.shard }}" = "0" ]; then
+              cp "/tmp/${MODE}_deal.json" "results_shard_${{ matrix.shard }}/${MODE}_deal.json"
+            fi
             set +e
-            ./kissat --time=60 "results_shard_${{ matrix.shard }}/${MODE}_roundtrip.cnf" \
+            ./kissat --time=60 "/tmp/${MODE}_roundtrip.cnf" \
               > "results_shard_${{ matrix.shard }}/${MODE}_kissat.log"
             set -e
           done
-      - name: Upload Shard Telemetry
+      - name: Stage Temporary Shard Logs
         uses: actions/upload-artifact@v4
         with:
-          name: solitaire-sat-shard-${{ matrix.shard }}
+          name: _tmp-shard-${{ matrix.shard }}
+          retention-days: 1
           path: results_shard_${{ matrix.shard }}/
 
   lean4-proof-gate:
@@ -93,3 +102,167 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lean --version
           lake build
+
+  consolidate-readout:
+    if: always()
+    needs: [mcsp-orbit-sieve, solitaire-kissat-shards, lean4-proof-gate]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gather All Temporary Shards
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          path: all_artifacts
+      - name: Build Single Readout & Print to GitHub Summary Page
+        env:
+          LEAN_RESULT: ${{ needs.lean4-proof-gate.result }}
+          MCSP_RESULT: ${{ needs.mcsp-orbit-sieve.result }}
+          SHARDS_RESULT: ${{ needs.solitaire-kissat-shards.result }}
+          VARS_COUNT: ${{ github.event.inputs.vars_count || '60' }}
+        run: |
+          mkdir -p all_artifacts readout_bundle results
+          python3 - << 'PY'
+          import json, os, re, statistics
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          root = Path("all_artifacts")
+          lean_res = os.environ.get("LEAN_RESULT", "unknown")
+          mcsp_res = os.environ.get("MCSP_RESULT", "unknown")
+          shards_res = os.environ.get("SHARDS_RESULT", "unknown")
+          vars_cnt = os.environ.get("VARS_COUNT", "60")
+
+          def parse_log(p: Path):
+              txt = p.read_text(errors="replace")
+              status = "UNKNOWN"
+              for ln in txt.splitlines():
+                  if ln.startswith("s "):
+                      status = "UNSAT" if "UNSATISFIABLE" in ln else ("SAT" if "SATISFIABLE" in ln else ln[2:].strip())
+              def grab_int(k):
+                  m = re.search(rf"^c\s+{re.escape(k)}:\s+(\d+)", txt, flags=re.MULTILINE)
+                  return int(m.group(1)) if m else None
+              m_t = re.search(r"^c\s+process-time:.*?([0-9]+\.[0-9]+)\s+seconds", txt, flags=re.MULTILINE)
+              return {
+                  "status": status,
+                  "decisions": grab_int("decisions"),
+                  "conflicts": grab_int("conflicts"),
+                  "propagations": grab_int("propagations"),
+                  "seconds": float(m_t.group(1)) if m_t else None,
+              }
+
+          wild_rows, q13_rows = [], []
+          for lp in sorted(root.rglob("*_kissat.log")):
+              m_sh = re.search(r"(\d+)", lp.parent.name)
+              rec = parse_log(lp)
+              rec["shard"] = int(m_sh.group(1)) if m_sh else 0
+              (wild_rows if lp.name.startswith("wild_") else q13_rows).append(rec)
+
+          def summarize(rows):
+              if not rows:
+                  return {"shards": 0}
+              def st(k):
+                  v = [r[k] for r in rows if r.get(k) is not None]
+                  return {"median": round(statistics.median(v), 3), "mean": round(statistics.mean(v), 3), "min": min(v), "max": max(v)} if v else None
+              sat = sum(1 for r in rows if r["status"] == "SAT")
+              unsat = sum(1 for r in rows if r["status"] == "UNSAT")
+              return {
+                  "shards": len(rows),
+                  "sat": sat,
+                  "unsat": unsat,
+                  "timeout": len(rows) - sat - unsat,
+                  "decisions": st("decisions"),
+                  "conflicts": st("conflicts"),
+                  "propagations": st("propagations"),
+                  "seconds": st("seconds"),
+              }
+
+          deal_meta, mcsp_meta = {}, {}
+          for dp in sorted(root.rglob("quiet13_deal.json"))[:1]:
+              d = json.loads(dp.read_text())
+              deal_meta = {k: d.get(k) for k in ("n_vars", "n_clauses", "n_columns", "total_cards", "free_cells")}
+          for o4 in sorted(root.rglob("orbits_4bit.json"))[:1]:
+              d4 = json.loads(o4.read_text())
+              mcsp_meta["orbits_4bit"] = d4.get("npn_orbit_count", len(d4.get("orbits", [])))
+          for o5 in sorted(root.rglob("orbits_5bit_count.txt"))[:1]:
+              mcsp_meta["orbits_5bit"] = int(o5.read_text().strip())
+
+          q_sum, w_sum = summarize(q13_rows), summarize(wild_rows)
+          ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+          report = {
+              "generated_at": ts,
+              "gates": {"lean4": lean_res, "mcsp_5bit": mcsp_res, "solitaire_shards": shards_res},
+              "mcsp": mcsp_meta,
+              "deal": deal_meta,
+              "quiet13": q_sum,
+              "wild": w_sum,
+              "per_shard_quiet13": sorted(q13_rows, key=lambda r: r["shard"]),
+              "per_shard_wild": sorted(wild_rows, key=lambda r: r["shard"]),
+          }
+          Path("readout_bundle/foundry_readout.json").write_text(json.dumps(report, indent=2))
+
+          md = [
+              "# Noet Complexity Foundry — Single Run Readout",
+              f"**Generated:** {ts} | **Variables:** `{deal_meta.get('n_vars', vars_cnt)}` | "
+              f"**Solitaire Board:** `{deal_meta.get('total_cards', 'N/A')}` cards / `{deal_meta.get('n_columns', 'N/A')}` columns",
+              "",
+              "## 1. Pipeline Gates",
+              f"- **Lean 4 Proof Gate:** `{lean_res}`",
+              f"- **5-Bit MCSP Sieve:** `{mcsp_res}` (4-bit shapes: `{mcsp_meta.get('orbits_4bit', 'skipped')}` | 5-bit shapes: `{mcsp_meta.get('orbits_5bit', 'skipped')}`)",
+              f"- **20-Shard Solitaire SAT Matrix:** `{shards_res}`",
+              "",
+              "## 2. Kissat Solver Scoreboard (All Shards Combined)",
+              "| Deal Type | Shards | Winnable (SAT) | Deadlocked (UNSAT) | Timeout | Median Decisions (Min–Max) | Median Conflicts (Min–Max) | Median Time |",
+              "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+          ]
+          for label, s in [("Quiet-13 (Backwards Planted)", q_sum), ("Wild (Random 4.267 Cliff)", w_sum)]:
+              if s.get("shards", 0) == 0:
+                  md.append(f"| **{label}** | 0 | - | - | - | - | - | - |")
+              else:
+                  dc = s["decisions"] or {"median": "-", "min": "-", "max": "-"}
+                  cf = s["conflicts"] or {"median": "-", "min": "-", "max": "-"}
+                  tm = s["seconds"] or {"median": "-"}
+                  md.append(
+                      f"| **{label}** | {s['shards']} | {s['sat']} | {s['unsat']} | {s['timeout']} | "
+                      f"{dc['median']} ({dc['min']}–{dc['max']}) | {cf['median']} ({cf['min']}–{cf['max']}) | {tm['median']}s |"
+                  )
+
+          compact_paste = {k: report[k] for k in ("generated_at", "gates", "mcsp", "deal", "quiet13", "wild")}
+          md.extend([
+              "",
+              "## 3. Copy-Paste Block for Rook (Click Copy Icon Top-Right)",
+              "```json",
+              json.dumps(compact_paste, indent=2),
+              "```",
+          ])
+          md_text = "\n".join(md) + "\n"
+          Path("readout_bundle/foundry_readout.md").write_text(md_text)
+          PY
+          if [ -f all_artifacts/_tmp-mcsp-summary/orbits_5bit.csv.zst ]; then
+            cp all_artifacts/_tmp-mcsp-summary/orbits_5bit.csv.zst readout_bundle/
+          fi
+          cat readout_bundle/foundry_readout.md >> "$GITHUB_STEP_SUMMARY"
+          cp readout_bundle/foundry_readout.md results/latest_readout.md
+          cp readout_bundle/foundry_readout.json results/latest_readout.json
+      - name: Upload ONE Consolidated Readout Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: foundry-single-readout
+          path: readout_bundle/
+      - name: Save Latest Readout to results/ Folder & Delete Temp Shard Zips
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/latest_readout.md results/latest_readout.json
+          git diff --cached --quiet || git commit -m "Update latest consolidated Foundry readout"
+          git pull --rebase origin main || true
+          git push origin main || true
+          gh api --paginate "/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+            --jq '.artifacts[] | select(.name | startswith("_tmp-")) | .id' | while read -r ART_ID; do
+              if [ -n "$ART_ID" ]; then
+                gh api -X DELETE "/repos/${{ github.repository }}/actions/artifacts/$ART_ID" || true
+              fi
+            done || true

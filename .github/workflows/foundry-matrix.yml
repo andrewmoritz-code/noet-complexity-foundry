@@ -1,0 +1,88 @@
+name: Noet Complexity Foundry — Sharded C + Kissat + Lean 4 Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      experiment_lane:
+        description: "Experiment lane to execute"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - mcsp_5bit_sieve
+          - solitaire_kissat_matrix
+          - lean4_proof_gate
+      vars_count:
+        description: "3-SAT variable count for Solitaire CNF round-trip"
+        required: false
+        default: "60"
+        type: string
+  push:
+    branches: [ main ]
+
+jobs:
+  mcsp-orbit-sieve:
+    if: ${{ github.event.inputs.experiment_lane == '' || github.event.inputs.experiment_lane == 'all' || github.event.inputs.experiment_lane == 'mcsp_5bit_sieve' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Bare-Metal C Orbit Sieve (-O3)
+        run: gcc -O3 -march=native -Wall src/mcsp_foundry.c -o mcsp_foundry
+      - name: Run Exact 4-Bit Catalog (65,536 -> 222 NPN Orbits)
+        run: ./mcsp_foundry --mode 4bit benchmarks/orbits_4bit.json
+      - name: Run Full 5-Bit 512 MiB Bitset Sieve (4,294,967,296 -> 616,126 NPN Orbits)
+        run: |
+          ./mcsp_foundry --mode 5bit-sieve orbits_5bit.csv
+          wc -l orbits_5bit.csv
+          zstd -19 orbits_5bit.csv -o orbits_5bit.csv.zst
+      - name: Upload Compressed 5-Bit Orbit Catalog
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcsp-5bit-npn-orbits
+          path: |
+            benchmarks/orbits_4bit.json
+            orbits_5bit.csv.zst
+
+  solitaire-kissat-shards:
+    if: ${{ github.event.inputs.experiment_lane == '' || github.event.inputs.experiment_lane == 'all' || github.event.inputs.experiment_lane == 'solitaire_kissat_matrix' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Kissat Pure-C SAT Solver
+        run: |
+          git clone --depth 1 https://github.com/arminbiere/kissat.git /tmp/kissat
+          cd /tmp/kissat && ./configure && make -j$(nproc)
+          cp /tmp/kissat/build/kissat ./kissat
+      - name: Compile & Solve Wild vs. Quiet-13 Solitaire Round-Trip Shard ${{ matrix.shard }}
+        run: |
+          NVARS="${{ github.event.inputs.vars_count || '60' }}"
+          mkdir -p results_shard_${{ matrix.shard }}
+          for MODE in wild quiet13; do
+            python3 scripts/solitaire_gadget_compiler.py               --vars "$NVARS" --alpha 4.267 --mode "$MODE"               --seed $((1000 + ${{ matrix.shard }}))               --out-deal "results_shard_${{ matrix.shard }}/${MODE}_deal.json"               --out-cnf "results_shard_${{ matrix.shard }}/${MODE}_roundtrip.cnf"
+            set +e
+            ./kissat --time=60 "results_shard_${{ matrix.shard }}/${MODE}_roundtrip.cnf"               > "results_shard_${{ matrix.shard }}/${MODE}_kissat.log"
+            set -e
+          done
+      - name: Upload Shard Telemetry
+        uses: actions/upload-artifact@v4
+        with:
+          name: solitaire-sat-shard-${{ matrix.shard }}
+          path: results_shard_${{ matrix.shard }}/
+
+  lean4-proof-gate:
+    if: ${{ github.event.inputs.experiment_lane == '' || github.event.inputs.experiment_lane == 'all' || github.event.inputs.experiment_lane == 'lean4_proof_gate' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Elan & Verify Lean 4 Theorems
+        uses: leanprover/lean-action@v1
+        with:
+          project-path: lean

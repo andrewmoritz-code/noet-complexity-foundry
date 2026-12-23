@@ -1,0 +1,363 @@
+{
+  "generated_at": "2026-12-23 19:36 UTC",
+  "gates": {
+    "lean4": "success",
+    "mcsp_5bit": "success",
+    "solitaire_shards": "success"
+  },
+  "mcsp": {
+    "orbits_4bit": 222,
+    "orbits_5bit": 616126
+  },
+  "deal": {
+    "n_vars": 60,
+    "n_clauses": 256,
+    "n_columns": 376,
+    "total_cards": 872,
+    "free_cells": 1
+  },
+  "quiet13": {
+    "shards": 20,
+    "sat": 0,
+    "unsat": 0,
+    "timeout": 20,
+    "decisions": null,
+    "conflicts": null,
+    "propagations": null,
+    "seconds": null
+  },
+  "wild": {
+    "shards": 20,
+    "sat": 0,
+    "unsat": 0,
+    "timeout": 20,
+    "decisions": null,
+    "conflicts": null,
+    "propagations": null,
+    "seconds": null
+  },
+  "per_shard_quiet13": [
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 0
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 1
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 2
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 3
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 4
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 5
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 6
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 7
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 8
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 9
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 10
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 11
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 12
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 13
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 14
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 15
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 16
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 17
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 18
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 19
+    }
+  ],
+  "per_shard_wild": [
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 0
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 1
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 2
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 3
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 4
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 5
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 6
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 7
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 8
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 9
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 10
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 11
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 12
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 13
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 14
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 15
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 16
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 17
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 18
+    },
+    {
+      "status": "UNKNOWN",
+      "decisions": null,
+      "conflicts": null,
+      "propagations": null,
+      "seconds": null,
+      "shard": 19
+    }
+  ]
+}

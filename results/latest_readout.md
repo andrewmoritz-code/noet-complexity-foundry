@@ -1,56 +1,11 @@
-# Noet Complexity Foundry — Single Run Readout
-**Generated:** 2026-12-23 19:36 UTC | **Variables:** `60` | **Solitaire Board:** `872` cards / `376` columns
+# Foundry Readout — `FOUNDRY-001`
+**Generated:** 2026-12-23 20:46 UTC | **Agent:** `Rook` | **Lane:** `solitaire_kissat_matrix` | [GitHub Run](https://github.com/andrewmoritz-code/noet-complexity-foundry/actions/runs/51434145307)
 
-## 1. Pipeline Gates
-- **Lean 4 Proof Gate:** `success`
-- **5-Bit MCSP Sieve:** `success` (4-bit shapes: `222` | 5-bit shapes: `616126`)
-- **20-Shard Solitaire SAT Matrix:** `success`
+**Plain Summary:** [FOUNDRY-001 | solitaire_kissat_matrix] 20-shard Solitaire Kissat (120v / 1744 cards): Quiet-13 20/20 SAT (med 507.0 dec) vs Wild 12 SAT / 8 UNSAT / 0 TO (med 1731.5 dec).
 
-## 2. Kissat Solver Scoreboard (All Shards Combined)
+## Kissat 20-Shard Solitaire Scoreboard
 | Deal Type | Shards | Winnable (SAT) | Deadlocked (UNSAT) | Timeout | Median Decisions (Min–Max) | Median Conflicts (Min–Max) | Median Time |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Quiet-13 (Backwards Planted)** | 20 | 0 | 0 | 20 | - (-–-) | - (-–-) | -s |
-| **Wild (Random 4.267 Cliff)** | 20 | 0 | 0 | 20 | - (-–-) | - (-–-) | -s |
+| **Quiet-13 (Backwards Planted)** | 20 | 20 | 0 | 0 | 507.0 (90–1405) | 409.5 (50–1216) | 0.02s |
+| **Wild (Random 4.267 Cliff)** | 20 | 12 | 8 | 0 | 1731.5 (31–3089) | 1291.5 (13–2594) | 0.02s |
 
-## 3. Copy-Paste Block for Rook (Click Copy Icon Top-Right)
-```json
-{
-  "generated_at": "2026-12-23 19:36 UTC",
-  "gates": {
-    "lean4": "success",
-    "mcsp_5bit": "success",
-    "solitaire_shards": "success"
-  },
-  "mcsp": {
-    "orbits_4bit": 222,
-    "orbits_5bit": 616126
-  },
-  "deal": {
-    "n_vars": 60,
-    "n_clauses": 256,
-    "n_columns": 376,
-    "total_cards": 872,
-    "free_cells": 1
-  },
-  "quiet13": {
-    "shards": 20,
-    "sat": 0,
-    "unsat": 0,
-    "timeout": 20,
-    "decisions": null,
-    "conflicts": null,
-    "propagations": null,
-    "seconds": null
-  },
-  "wild": {
-    "shards": 20,
-    "sat": 0,
-    "unsat": 0,
-    "timeout": 20,
-    "decisions": null,
-    "conflicts": null,
-    "propagations": null,
-    "seconds": null
-  }
-}
-```

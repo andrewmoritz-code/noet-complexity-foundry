@@ -6,7 +6,7 @@
 
 namespace Foundry
 
-/-- An n-bit Boolean input vector is a function from Fin n to Bool. -/
+/-- An n-bit Boolean input vector maps Fin n to Bool. -/
 abbrev BitVecN (n : Nat) := Fin n → Bool
 
 /-- An n-bit Boolean truth table maps each input vector to Bool. -/
@@ -16,8 +16,8 @@ abbrev BoolFunc (n : Nat) := BitVecN n → Bool
 theorem bool_and_idempotent (x : Bool) : (x && x) = x := by
   cases x <;> rfl
 
-/-- Boolean XOR self-cancellation (xor x x = false): minus-sign parity cancellation in GF(2). -/
-theorem bool_xor_cancel (x : Bool) : xor x x = false := by
+/-- Boolean XOR self-cancellation ((x != x) = false): minus-sign parity cancellation in GF(2). -/
+theorem bool_xor_cancel (x : Bool) : (x != x) = false := by
   cases x <;> rfl
 
 /-- Output negation is an involution on any n-bit Boolean function. -/
@@ -27,6 +27,7 @@ def negateOutput {n : Nat} (f : BoolFunc n) : BoolFunc n :=
 theorem negateOutput_involutive {n : Nat} (f : BoolFunc n) :
     negateOutput (negateOutput f) = f := by
   funext x
+  dsimp [negateOutput]
   cases f x <;> rfl
 
 end Foundry

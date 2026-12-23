@@ -1,11 +1,26 @@
-# Foundry Readout — `FOUNDRY-001`
-**Generated:** 2026-12-23 20:46 UTC | **Agent:** `Rook` | **Lane:** `solitaire_kissat_matrix` | [GitHub Run](https://github.com/andrewmoritz-code/noet-complexity-foundry/actions/runs/51434145307)
+# Foundry Readout — `GAGE-20261223-001`
+**Generated:** 2026-12-23 22:11 UTC | **Agent:** `Gage` | **Lane:** `python_c_batch` | [GitHub Run](https://github.com/andrewmoritz-code/noet-complexity-foundry/actions/runs/51450065890)
 
-**Plain Summary:** [FOUNDRY-001 | solitaire_kissat_matrix] 20-shard Solitaire Kissat (120v / 1744 cards): Quiet-13 20/20 SAT (med 507.0 dec) vs Wild 12 SAT / 8 UNSAT / 0 TO (med 1731.5 dec).
+**Plain Summary:** [GAGE-20261223-001 | python_c_batch] 20-shard C Monte Carlo (2,000,000 trials/step): peak mean_net=5.5416 at n_units=36 (steps=18, loss_prob=0.009).
 
-## Kissat 20-Shard Solitaire Scoreboard
-| Deal Type | Shards | Winnable (SAT) | Deadlocked (UNSAT) | Timeout | Median Decisions (Min–Max) | Median Conflicts (Min–Max) | Median Time |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Quiet-13 (Backwards Planted)** | 20 | 20 | 0 | 0 | 507.0 (90–1405) | 409.5 (50–1216) | 0.02s |
-| **Wild (Random 4.267 Cliff)** | 20 | 12 | 8 | 0 | 1731.5 (31–3089) | 1291.5 (13–2594) | 0.02s |
+## 20-Shard C Monte Carlo Step Curve
+| n_units | Steps | Mean Net | P05 Net | Median Net | P95 Net | Loss Prob |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 20 | 10 | 3.0784 | 0.5 | 3.5 | 5.5 | 0.027186 |
+| 21 | 11 | 2.5108 | 0.05 | 3.05 | 5.05 | 0.033851 |
+| 22 | 11 | 3.3863 | 1.05 | 3.05 | 6.05 | 0.012474 |
+| 23 | 12 | 2.8167 | -0.35 | 2.6 | 5.6 | 0.051259 |
+| 24 | 12 | 3.6953 | 0.6 | 3.6 | 5.6 | 0.020339 |
+| 25 | 13 | 3.1246 | 0.15 | 3.15 | 5.15 | 0.025296 |
+| 26 | 13 | 4.0034 | 1.15 | 4.15 | 6.15 | 0.00961 |
+| 27 | 14 | 3.4317 | 0.7 | 3.7 | 5.7 | 0.037974 |
+| 28 | 14 | 4.3139 | 1.7 | 4.7 | 6.7 | 0.015101 |
+| 29 | 15 | 3.7423 | 0.25 | 4.25 | 6.25 | 0.018804 |
+| 30 | 15 | 4.6201 | 1.25 | 4.8 | 7.25 | 0.00726 |
+| 31 | 16 | 4.0477 | 0.8 | 3.8 | 6.8 | 0.027948 |
+| 32 | 16 | 4.9261 | 1.8 | 4.8 | 7.8 | 0.01156 |
+| 33 | 17 | 4.3565 | 1.35 | 4.35 | 7.35 | 0.014314 |
+| 34 | 17 | 5.2364 | 2.35 | 5.35 | 8.35 | 0.005598 |
+| 35 | 18 | 4.6667 | 0.9 | 4.9 | 7.9 | 0.020611 |
+| 36 | 18 | 5.5416 | 1.9 | 5.9 | 8.9 | 0.00874 |
 

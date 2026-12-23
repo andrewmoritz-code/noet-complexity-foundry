@@ -1,83 +1,182 @@
 {
-  "job_id": "FOUNDRY-001",
-  "source_agent": "Rook",
-  "experiment_lane": "solitaire_kissat_matrix",
-  "generated_at": "2026-12-23 20:46 UTC",
-  "run_url": "https://github.com/andrewmoritz-code/noet-complexity-foundry/actions/runs/51434145307",
-  "plain_summary": "[FOUNDRY-001 | solitaire_kissat_matrix] 20-shard Solitaire Kissat (120v / 1744 cards): Quiet-13 20/20 SAT (med 507.0 dec) vs Wild 12 SAT / 8 UNSAT / 0 TO (med 1731.5 dec).",
+  "job_id": "GAGE-20261223-001",
+  "source_agent": "Gage",
+  "experiment_lane": "python_c_batch",
+  "generated_at": "2026-12-23 22:11 UTC",
+  "run_url": "https://github.com/andrewmoritz-code/noet-complexity-foundry/actions/runs/51450065890",
+  "plain_summary": "[GAGE-20261223-001 | python_c_batch] 20-shard C Monte Carlo (2,000,000 trials/step): peak mean_net=5.5416 at n_units=36 (steps=18, loss_prob=0.009).",
   "gates": {
     "lean4": "skipped",
     "mcsp_5bit": "skipped",
-    "solitaire_shards": "success",
-    "python_c_batch": "skipped"
+    "solitaire_shards": "skipped",
+    "python_c_batch": "success"
   },
   "mcsp": {},
-  "deal": {
-    "n_vars": 120,
-    "n_clauses": 512,
-    "n_columns": 752,
-    "total_cards": 1744,
-    "free_cells": 1
-  },
+  "deal": {},
   "quiet13": {
-    "shards": 20,
-    "sat": 20,
-    "unsat": 0,
-    "timeout": 0,
-    "decisions": {
-      "median": 507.0,
-      "mean": 603.05,
-      "min": 90,
-      "max": 1405
-    },
-    "conflicts": {
-      "median": 409.5,
-      "mean": 464.4,
-      "min": 50,
-      "max": 1216
-    },
-    "propagations": {
-      "median": 12100.0,
-      "mean": 13936.85,
-      "min": 3288,
-      "max": 32406
-    },
-    "seconds": {
-      "median": 0.02,
-      "mean": 0.019,
-      "min": 0.01,
-      "max": 0.02
-    }
+    "shards": 0
   },
   "wild": {
-    "shards": 20,
-    "sat": 12,
-    "unsat": 8,
-    "timeout": 0,
-    "decisions": {
-      "median": 1731.5,
-      "mean": 1563.5,
-      "min": 31,
-      "max": 3089
-    },
-    "conflicts": {
-      "median": 1291.5,
-      "mean": 1215.1,
-      "min": 13,
-      "max": 2594
-    },
-    "propagations": {
-      "median": 36109.0,
-      "mean": 33588.7,
-      "min": 2837,
-      "max": 65990
-    },
-    "seconds": {
-      "median": 0.02,
-      "mean": 0.024,
-      "min": 0.01,
-      "max": 0.04
-    }
+    "shards": 0
   },
-  "batch": {}
+  "batch": {
+    "preset": "binomial_step_monte_carlo",
+    "shards": 20,
+    "total_trials_per_point": 2000000,
+    "curve": [
+      {
+        "n_units": 20,
+        "steps": 10,
+        "mean_net": 3.0784,
+        "p05_net": 0.5,
+        "median_net": 3.5,
+        "p95_net": 5.5,
+        "loss_prob": 0.027186
+      },
+      {
+        "n_units": 21,
+        "steps": 11,
+        "mean_net": 2.5108,
+        "p05_net": 0.05,
+        "median_net": 3.05,
+        "p95_net": 5.05,
+        "loss_prob": 0.033851
+      },
+      {
+        "n_units": 22,
+        "steps": 11,
+        "mean_net": 3.3863,
+        "p05_net": 1.05,
+        "median_net": 3.05,
+        "p95_net": 6.05,
+        "loss_prob": 0.012474
+      },
+      {
+        "n_units": 23,
+        "steps": 12,
+        "mean_net": 2.8167,
+        "p05_net": -0.35,
+        "median_net": 2.6,
+        "p95_net": 5.6,
+        "loss_prob": 0.051259
+      },
+      {
+        "n_units": 24,
+        "steps": 12,
+        "mean_net": 3.6953,
+        "p05_net": 0.6,
+        "median_net": 3.6,
+        "p95_net": 5.6,
+        "loss_prob": 0.020339
+      },
+      {
+        "n_units": 25,
+        "steps": 13,
+        "mean_net": 3.1246,
+        "p05_net": 0.15,
+        "median_net": 3.15,
+        "p95_net": 5.15,
+        "loss_prob": 0.025296
+      },
+      {
+        "n_units": 26,
+        "steps": 13,
+        "mean_net": 4.0034,
+        "p05_net": 1.15,
+        "median_net": 4.15,
+        "p95_net": 6.15,
+        "loss_prob": 0.00961
+      },
+      {
+        "n_units": 27,
+        "steps": 14,
+        "mean_net": 3.4317,
+        "p05_net": 0.7,
+        "median_net": 3.7,
+        "p95_net": 5.7,
+        "loss_prob": 0.037974
+      },
+      {
+        "n_units": 28,
+        "steps": 14,
+        "mean_net": 4.3139,
+        "p05_net": 1.7,
+        "median_net": 4.7,
+        "p95_net": 6.7,
+        "loss_prob": 0.015101
+      },
+      {
+        "n_units": 29,
+        "steps": 15,
+        "mean_net": 3.7423,
+        "p05_net": 0.25,
+        "median_net": 4.25,
+        "p95_net": 6.25,
+        "loss_prob": 0.018804
+      },
+      {
+        "n_units": 30,
+        "steps": 15,
+        "mean_net": 4.6201,
+        "p05_net": 1.25,
+        "median_net": 4.8,
+        "p95_net": 7.25,
+        "loss_prob": 0.00726
+      },
+      {
+        "n_units": 31,
+        "steps": 16,
+        "mean_net": 4.0477,
+        "p05_net": 0.8,
+        "median_net": 3.8,
+        "p95_net": 6.8,
+        "loss_prob": 0.027948
+      },
+      {
+        "n_units": 32,
+        "steps": 16,
+        "mean_net": 4.9261,
+        "p05_net": 1.8,
+        "median_net": 4.8,
+        "p95_net": 7.8,
+        "loss_prob": 0.01156
+      },
+      {
+        "n_units": 33,
+        "steps": 17,
+        "mean_net": 4.3565,
+        "p05_net": 1.35,
+        "median_net": 4.35,
+        "p95_net": 7.35,
+        "loss_prob": 0.014314
+      },
+      {
+        "n_units": 34,
+        "steps": 17,
+        "mean_net": 5.2364,
+        "p05_net": 2.35,
+        "median_net": 5.35,
+        "p95_net": 8.35,
+        "loss_prob": 0.005598
+      },
+      {
+        "n_units": 35,
+        "steps": 18,
+        "mean_net": 4.6667,
+        "p05_net": 0.9,
+        "median_net": 4.9,
+        "p95_net": 7.9,
+        "loss_prob": 0.020611
+      },
+      {
+        "n_units": 36,
+        "steps": 18,
+        "mean_net": 5.5416,
+        "p05_net": 1.9,
+        "median_net": 5.9,
+        "p95_net": 8.9,
+        "loss_prob": 0.00874
+      }
+    ]
+  }
 }

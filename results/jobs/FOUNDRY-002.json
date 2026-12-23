@@ -1,0 +1,83 @@
+{
+  "job_id": "FOUNDRY-002",
+  "source_agent": "Rook",
+  "experiment_lane": "solitaire_kissat_matrix",
+  "generated_at": "2026-12-23 22:13 UTC",
+  "run_url": "https://github.com/andrewmoritz-code/noet-complexity-foundry/actions/runs/51450442232",
+  "plain_summary": "[FOUNDRY-002 | solitaire_kissat_matrix] 20-shard Solitaire Kissat (250v / 3634 cards): Quiet-13 20/20 SAT (med 85992.5 dec) vs Wild 7 SAT / 13 UNSAT / 0 TO (med 185485.0 dec).",
+  "gates": {
+    "lean4": "skipped",
+    "mcsp_5bit": "skipped",
+    "solitaire_shards": "success",
+    "python_c_batch": "skipped"
+  },
+  "mcsp": {},
+  "deal": {
+    "n_vars": 250,
+    "n_clauses": 1067,
+    "n_columns": 1567,
+    "total_cards": 3634,
+    "free_cells": 1
+  },
+  "quiet13": {
+    "shards": 20,
+    "sat": 20,
+    "unsat": 0,
+    "timeout": 0,
+    "decisions": {
+      "median": 85992.5,
+      "mean": 88645.45,
+      "min": 3804,
+      "max": 250298
+    },
+    "conflicts": {
+      "median": 53649.5,
+      "mean": 53297.55,
+      "min": 2723,
+      "max": 145444
+    },
+    "propagations": {
+      "median": 2413499.5,
+      "mean": 2372815.9,
+      "min": 120395,
+      "max": 6527784
+    },
+    "seconds": {
+      "median": 0.88,
+      "mean": 0.996,
+      "min": 0.05,
+      "max": 3.05
+    }
+  },
+  "wild": {
+    "shards": 20,
+    "sat": 7,
+    "unsat": 13,
+    "timeout": 0,
+    "decisions": {
+      "median": 185485.0,
+      "mean": 152451.7,
+      "min": 3466,
+      "max": 292855
+    },
+    "conflicts": {
+      "median": 120927.0,
+      "mean": 98189.45,
+      "min": 2713,
+      "max": 193848
+    },
+    "propagations": {
+      "median": 5291406.5,
+      "mean": 4304893.5,
+      "min": 119523,
+      "max": 8355270
+    },
+    "seconds": {
+      "median": 2.195,
+      "mean": 1.917,
+      "min": 0.04,
+      "max": 3.9
+    }
+  },
+  "batch": {}
+}

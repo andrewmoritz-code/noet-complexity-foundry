@@ -1,0 +1,1555 @@
+{
+  "game": "Generalized_FreeCell_3SAT_Gadget",
+  "n_vars": 20,
+  "n_clauses": 85,
+  "n_columns": 125,
+  "free_cells": 1,
+  "total_cards": 290,
+  "columns": [
+    {
+      "column_id": "VAR_1_TRUE",
+      "role": "variable_branch",
+      "variable": 1,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V1",
+        "CLAIM_LIT_+1",
+        "GATE_V1_T"
+      ]
+    },
+    {
+      "column_id": "VAR_1_FALSE",
+      "role": "variable_branch",
+      "variable": 1,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V1",
+        "CLAIM_LIT_-1",
+        "GATE_V1_F"
+      ]
+    },
+    {
+      "column_id": "VAR_2_TRUE",
+      "role": "variable_branch",
+      "variable": 2,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V2",
+        "CLAIM_LIT_+2",
+        "GATE_V2_T"
+      ]
+    },
+    {
+      "column_id": "VAR_2_FALSE",
+      "role": "variable_branch",
+      "variable": 2,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V2",
+        "CLAIM_LIT_-2",
+        "GATE_V2_F"
+      ]
+    },
+    {
+      "column_id": "VAR_3_TRUE",
+      "role": "variable_branch",
+      "variable": 3,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V3",
+        "CLAIM_LIT_+3",
+        "GATE_V3_T"
+      ]
+    },
+    {
+      "column_id": "VAR_3_FALSE",
+      "role": "variable_branch",
+      "variable": 3,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V3",
+        "CLAIM_LIT_-3",
+        "GATE_V3_F"
+      ]
+    },
+    {
+      "column_id": "VAR_4_TRUE",
+      "role": "variable_branch",
+      "variable": 4,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V4",
+        "CLAIM_LIT_+4",
+        "GATE_V4_T"
+      ]
+    },
+    {
+      "column_id": "VAR_4_FALSE",
+      "role": "variable_branch",
+      "variable": 4,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V4",
+        "CLAIM_LIT_-4",
+        "GATE_V4_F"
+      ]
+    },
+    {
+      "column_id": "VAR_5_TRUE",
+      "role": "variable_branch",
+      "variable": 5,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V5",
+        "CLAIM_LIT_+5",
+        "GATE_V5_T"
+      ]
+    },
+    {
+      "column_id": "VAR_5_FALSE",
+      "role": "variable_branch",
+      "variable": 5,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V5",
+        "CLAIM_LIT_-5",
+        "GATE_V5_F"
+      ]
+    },
+    {
+      "column_id": "VAR_6_TRUE",
+      "role": "variable_branch",
+      "variable": 6,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V6",
+        "CLAIM_LIT_+6",
+        "GATE_V6_T"
+      ]
+    },
+    {
+      "column_id": "VAR_6_FALSE",
+      "role": "variable_branch",
+      "variable": 6,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V6",
+        "CLAIM_LIT_-6",
+        "GATE_V6_F"
+      ]
+    },
+    {
+      "column_id": "VAR_7_TRUE",
+      "role": "variable_branch",
+      "variable": 7,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V7",
+        "CLAIM_LIT_+7",
+        "GATE_V7_T"
+      ]
+    },
+    {
+      "column_id": "VAR_7_FALSE",
+      "role": "variable_branch",
+      "variable": 7,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V7",
+        "CLAIM_LIT_-7",
+        "GATE_V7_F"
+      ]
+    },
+    {
+      "column_id": "VAR_8_TRUE",
+      "role": "variable_branch",
+      "variable": 8,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V8",
+        "CLAIM_LIT_+8",
+        "GATE_V8_T"
+      ]
+    },
+    {
+      "column_id": "VAR_8_FALSE",
+      "role": "variable_branch",
+      "variable": 8,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V8",
+        "CLAIM_LIT_-8",
+        "GATE_V8_F"
+      ]
+    },
+    {
+      "column_id": "VAR_9_TRUE",
+      "role": "variable_branch",
+      "variable": 9,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V9",
+        "CLAIM_LIT_+9",
+        "GATE_V9_T"
+      ]
+    },
+    {
+      "column_id": "VAR_9_FALSE",
+      "role": "variable_branch",
+      "variable": 9,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V9",
+        "CLAIM_LIT_-9",
+        "GATE_V9_F"
+      ]
+    },
+    {
+      "column_id": "VAR_10_TRUE",
+      "role": "variable_branch",
+      "variable": 10,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V10",
+        "CLAIM_LIT_+10",
+        "GATE_V10_T"
+      ]
+    },
+    {
+      "column_id": "VAR_10_FALSE",
+      "role": "variable_branch",
+      "variable": 10,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V10",
+        "CLAIM_LIT_-10",
+        "GATE_V10_F"
+      ]
+    },
+    {
+      "column_id": "VAR_11_TRUE",
+      "role": "variable_branch",
+      "variable": 11,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V11",
+        "CLAIM_LIT_+11",
+        "GATE_V11_T"
+      ]
+    },
+    {
+      "column_id": "VAR_11_FALSE",
+      "role": "variable_branch",
+      "variable": 11,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V11",
+        "CLAIM_LIT_-11",
+        "GATE_V11_F"
+      ]
+    },
+    {
+      "column_id": "VAR_12_TRUE",
+      "role": "variable_branch",
+      "variable": 12,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V12",
+        "CLAIM_LIT_+12",
+        "GATE_V12_T"
+      ]
+    },
+    {
+      "column_id": "VAR_12_FALSE",
+      "role": "variable_branch",
+      "variable": 12,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V12",
+        "CLAIM_LIT_-12",
+        "GATE_V12_F"
+      ]
+    },
+    {
+      "column_id": "VAR_13_TRUE",
+      "role": "variable_branch",
+      "variable": 13,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V13",
+        "CLAIM_LIT_+13",
+        "GATE_V13_T"
+      ]
+    },
+    {
+      "column_id": "VAR_13_FALSE",
+      "role": "variable_branch",
+      "variable": 13,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V13",
+        "CLAIM_LIT_-13",
+        "GATE_V13_F"
+      ]
+    },
+    {
+      "column_id": "VAR_14_TRUE",
+      "role": "variable_branch",
+      "variable": 14,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V14",
+        "CLAIM_LIT_+14",
+        "GATE_V14_T"
+      ]
+    },
+    {
+      "column_id": "VAR_14_FALSE",
+      "role": "variable_branch",
+      "variable": 14,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V14",
+        "CLAIM_LIT_-14",
+        "GATE_V14_F"
+      ]
+    },
+    {
+      "column_id": "VAR_15_TRUE",
+      "role": "variable_branch",
+      "variable": 15,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V15",
+        "CLAIM_LIT_+15",
+        "GATE_V15_T"
+      ]
+    },
+    {
+      "column_id": "VAR_15_FALSE",
+      "role": "variable_branch",
+      "variable": 15,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V15",
+        "CLAIM_LIT_-15",
+        "GATE_V15_F"
+      ]
+    },
+    {
+      "column_id": "VAR_16_TRUE",
+      "role": "variable_branch",
+      "variable": 16,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V16",
+        "CLAIM_LIT_+16",
+        "GATE_V16_T"
+      ]
+    },
+    {
+      "column_id": "VAR_16_FALSE",
+      "role": "variable_branch",
+      "variable": 16,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V16",
+        "CLAIM_LIT_-16",
+        "GATE_V16_F"
+      ]
+    },
+    {
+      "column_id": "VAR_17_TRUE",
+      "role": "variable_branch",
+      "variable": 17,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V17",
+        "CLAIM_LIT_+17",
+        "GATE_V17_T"
+      ]
+    },
+    {
+      "column_id": "VAR_17_FALSE",
+      "role": "variable_branch",
+      "variable": 17,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V17",
+        "CLAIM_LIT_-17",
+        "GATE_V17_F"
+      ]
+    },
+    {
+      "column_id": "VAR_18_TRUE",
+      "role": "variable_branch",
+      "variable": 18,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V18",
+        "CLAIM_LIT_+18",
+        "GATE_V18_T"
+      ]
+    },
+    {
+      "column_id": "VAR_18_FALSE",
+      "role": "variable_branch",
+      "variable": 18,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V18",
+        "CLAIM_LIT_-18",
+        "GATE_V18_F"
+      ]
+    },
+    {
+      "column_id": "VAR_19_TRUE",
+      "role": "variable_branch",
+      "variable": 19,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V19",
+        "CLAIM_LIT_+19",
+        "GATE_V19_T"
+      ]
+    },
+    {
+      "column_id": "VAR_19_FALSE",
+      "role": "variable_branch",
+      "variable": 19,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V19",
+        "CLAIM_LIT_-19",
+        "GATE_V19_F"
+      ]
+    },
+    {
+      "column_id": "VAR_20_TRUE",
+      "role": "variable_branch",
+      "variable": 20,
+      "polarity": true,
+      "cards_bottom_to_top": [
+        "LOCK_V20",
+        "CLAIM_LIT_+20",
+        "GATE_V20_T"
+      ]
+    },
+    {
+      "column_id": "VAR_20_FALSE",
+      "role": "variable_branch",
+      "variable": 20,
+      "polarity": false,
+      "cards_bottom_to_top": [
+        "LOCK_V20",
+        "CLAIM_LIT_-20",
+        "GATE_V20_F"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_1",
+      "role": "clause_cascade",
+      "literals": [
+        -1,
+        6,
+        14
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C1",
+        "NEEDS_ANY(-1,+6,+14)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_2",
+      "role": "clause_cascade",
+      "literals": [
+        -7,
+        11,
+        4
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C2",
+        "NEEDS_ANY(-7,+11,+4)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_3",
+      "role": "clause_cascade",
+      "literals": [
+        -12,
+        20,
+        9
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C3",
+        "NEEDS_ANY(-12,+20,+9)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_4",
+      "role": "clause_cascade",
+      "literals": [
+        13,
+        -3,
+        -18
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C4",
+        "NEEDS_ANY(+13,-3,-18)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_5",
+      "role": "clause_cascade",
+      "literals": [
+        20,
+        12,
+        7
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C5",
+        "NEEDS_ANY(+20,+12,+7)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_6",
+      "role": "clause_cascade",
+      "literals": [
+        -8,
+        -10,
+        3
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C6",
+        "NEEDS_ANY(-8,-10,+3)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_7",
+      "role": "clause_cascade",
+      "literals": [
+        -15,
+        12,
+        6
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C7",
+        "NEEDS_ANY(-15,+12,+6)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_8",
+      "role": "clause_cascade",
+      "literals": [
+        9,
+        -3,
+        6
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C8",
+        "NEEDS_ANY(+9,-3,+6)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_9",
+      "role": "clause_cascade",
+      "literals": [
+        6,
+        15,
+        -13
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C9",
+        "NEEDS_ANY(+6,+15,-13)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_10",
+      "role": "clause_cascade",
+      "literals": [
+        -18,
+        -8,
+        -11
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C10",
+        "NEEDS_ANY(-18,-8,-11)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_11",
+      "role": "clause_cascade",
+      "literals": [
+        11,
+        13,
+        9
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C11",
+        "NEEDS_ANY(+11,+13,+9)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_12",
+      "role": "clause_cascade",
+      "literals": [
+        11,
+        7,
+        -16
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C12",
+        "NEEDS_ANY(+11,+7,-16)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_13",
+      "role": "clause_cascade",
+      "literals": [
+        15,
+        5,
+        9
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C13",
+        "NEEDS_ANY(+15,+5,+9)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_14",
+      "role": "clause_cascade",
+      "literals": [
+        18,
+        20,
+        -9
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C14",
+        "NEEDS_ANY(+18,+20,-9)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_15",
+      "role": "clause_cascade",
+      "literals": [
+        19,
+        13,
+        12
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C15",
+        "NEEDS_ANY(+19,+13,+12)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_16",
+      "role": "clause_cascade",
+      "literals": [
+        17,
+        -16,
+        3
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C16",
+        "NEEDS_ANY(+17,-16,+3)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_17",
+      "role": "clause_cascade",
+      "literals": [
+        14,
+        3,
+        13
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C17",
+        "NEEDS_ANY(+14,+3,+13)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_18",
+      "role": "clause_cascade",
+      "literals": [
+        17,
+        9,
+        -18
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C18",
+        "NEEDS_ANY(+17,+9,-18)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_19",
+      "role": "clause_cascade",
+      "literals": [
+        11,
+        -4,
+        10
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C19",
+        "NEEDS_ANY(+11,-4,+10)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_20",
+      "role": "clause_cascade",
+      "literals": [
+        -1,
+        9,
+        17
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C20",
+        "NEEDS_ANY(-1,+9,+17)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_21",
+      "role": "clause_cascade",
+      "literals": [
+        17,
+        7,
+        5
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C21",
+        "NEEDS_ANY(+17,+7,+5)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_22",
+      "role": "clause_cascade",
+      "literals": [
+        18,
+        17,
+        1
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C22",
+        "NEEDS_ANY(+18,+17,+1)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_23",
+      "role": "clause_cascade",
+      "literals": [
+        -1,
+        -4,
+        -12
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C23",
+        "NEEDS_ANY(-1,-4,-12)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_24",
+      "role": "clause_cascade",
+      "literals": [
+        8,
+        19,
+        -3
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C24",
+        "NEEDS_ANY(+8,+19,-3)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_25",
+      "role": "clause_cascade",
+      "literals": [
+        -3,
+        -18,
+        5
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C25",
+        "NEEDS_ANY(-3,-18,+5)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_26",
+      "role": "clause_cascade",
+      "literals": [
+        18,
+        6,
+        9
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C26",
+        "NEEDS_ANY(+18,+6,+9)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_27",
+      "role": "clause_cascade",
+      "literals": [
+        -14,
+        -7,
+        -18
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C27",
+        "NEEDS_ANY(-14,-7,-18)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_28",
+      "role": "clause_cascade",
+      "literals": [
+        -13,
+        -12,
+        -15
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C28",
+        "NEEDS_ANY(-13,-12,-15)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_29",
+      "role": "clause_cascade",
+      "literals": [
+        8,
+        -3,
+        -11
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C29",
+        "NEEDS_ANY(+8,-3,-11)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_30",
+      "role": "clause_cascade",
+      "literals": [
+        8,
+        -19,
+        20
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C30",
+        "NEEDS_ANY(+8,-19,+20)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_31",
+      "role": "clause_cascade",
+      "literals": [
+        -2,
+        -8,
+        3
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C31",
+        "NEEDS_ANY(-2,-8,+3)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_32",
+      "role": "clause_cascade",
+      "literals": [
+        -9,
+        16,
+        -7
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C32",
+        "NEEDS_ANY(-9,+16,-7)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_33",
+      "role": "clause_cascade",
+      "literals": [
+        -19,
+        20,
+        16
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C33",
+        "NEEDS_ANY(-19,+20,+16)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_34",
+      "role": "clause_cascade",
+      "literals": [
+        14,
+        -7,
+        4
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C34",
+        "NEEDS_ANY(+14,-7,+4)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_35",
+      "role": "clause_cascade",
+      "literals": [
+        12,
+        14,
+        19
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C35",
+        "NEEDS_ANY(+12,+14,+19)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_36",
+      "role": "clause_cascade",
+      "literals": [
+        2,
+        -4,
+        -20
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C36",
+        "NEEDS_ANY(+2,-4,-20)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_37",
+      "role": "clause_cascade",
+      "literals": [
+        4,
+        -8,
+        7
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C37",
+        "NEEDS_ANY(+4,-8,+7)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_38",
+      "role": "clause_cascade",
+      "literals": [
+        -5,
+        14,
+        6
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C38",
+        "NEEDS_ANY(-5,+14,+6)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_39",
+      "role": "clause_cascade",
+      "literals": [
+        -3,
+        15,
+        -18
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C39",
+        "NEEDS_ANY(-3,+15,-18)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_40",
+      "role": "clause_cascade",
+      "literals": [
+        -18,
+        -1,
+        3
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C40",
+        "NEEDS_ANY(-18,-1,+3)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_41",
+      "role": "clause_cascade",
+      "literals": [
+        -16,
+        20,
+        -7
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C41",
+        "NEEDS_ANY(-16,+20,-7)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_42",
+      "role": "clause_cascade",
+      "literals": [
+        -1,
+        -13,
+        9
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C42",
+        "NEEDS_ANY(-1,-13,+9)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_43",
+      "role": "clause_cascade",
+      "literals": [
+        -18,
+        16,
+        5
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C43",
+        "NEEDS_ANY(-18,+16,+5)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_44",
+      "role": "clause_cascade",
+      "literals": [
+        2,
+        19,
+        18
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C44",
+        "NEEDS_ANY(+2,+19,+18)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_45",
+      "role": "clause_cascade",
+      "literals": [
+        2,
+        -20,
+        -16
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C45",
+        "NEEDS_ANY(+2,-20,-16)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_46",
+      "role": "clause_cascade",
+      "literals": [
+        -6,
+        2,
+        -17
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C46",
+        "NEEDS_ANY(-6,+2,-17)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_47",
+      "role": "clause_cascade",
+      "literals": [
+        -3,
+        -20,
+        -8
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C47",
+        "NEEDS_ANY(-3,-20,-8)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_48",
+      "role": "clause_cascade",
+      "literals": [
+        8,
+        19,
+        2
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C48",
+        "NEEDS_ANY(+8,+19,+2)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_49",
+      "role": "clause_cascade",
+      "literals": [
+        -19,
+        20,
+        -17
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C49",
+        "NEEDS_ANY(-19,+20,-17)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_50",
+      "role": "clause_cascade",
+      "literals": [
+        -7,
+        11,
+        8
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C50",
+        "NEEDS_ANY(-7,+11,+8)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_51",
+      "role": "clause_cascade",
+      "literals": [
+        -10,
+        -15,
+        -11
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C51",
+        "NEEDS_ANY(-10,-15,-11)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_52",
+      "role": "clause_cascade",
+      "literals": [
+        20,
+        -19,
+        4
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C52",
+        "NEEDS_ANY(+20,-19,+4)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_53",
+      "role": "clause_cascade",
+      "literals": [
+        17,
+        9,
+        -5
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C53",
+        "NEEDS_ANY(+17,+9,-5)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_54",
+      "role": "clause_cascade",
+      "literals": [
+        -10,
+        -6,
+        -15
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C54",
+        "NEEDS_ANY(-10,-6,-15)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_55",
+      "role": "clause_cascade",
+      "literals": [
+        -18,
+        -10,
+        -4
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C55",
+        "NEEDS_ANY(-18,-10,-4)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_56",
+      "role": "clause_cascade",
+      "literals": [
+        4,
+        18,
+        -5
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C56",
+        "NEEDS_ANY(+4,+18,-5)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_57",
+      "role": "clause_cascade",
+      "literals": [
+        7,
+        -11,
+        -20
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C57",
+        "NEEDS_ANY(+7,-11,-20)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_58",
+      "role": "clause_cascade",
+      "literals": [
+        17,
+        -16,
+        9
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C58",
+        "NEEDS_ANY(+17,-16,+9)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_59",
+      "role": "clause_cascade",
+      "literals": [
+        9,
+        2,
+        1
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C59",
+        "NEEDS_ANY(+9,+2,+1)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_60",
+      "role": "clause_cascade",
+      "literals": [
+        -9,
+        -6,
+        15
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C60",
+        "NEEDS_ANY(-9,-6,+15)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_61",
+      "role": "clause_cascade",
+      "literals": [
+        18,
+        1,
+        -4
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C61",
+        "NEEDS_ANY(+18,+1,-4)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_62",
+      "role": "clause_cascade",
+      "literals": [
+        -5,
+        -18,
+        -2
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C62",
+        "NEEDS_ANY(-5,-18,-2)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_63",
+      "role": "clause_cascade",
+      "literals": [
+        -5,
+        2,
+        10
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C63",
+        "NEEDS_ANY(-5,+2,+10)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_64",
+      "role": "clause_cascade",
+      "literals": [
+        12,
+        -7,
+        8
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C64",
+        "NEEDS_ANY(+12,-7,+8)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_65",
+      "role": "clause_cascade",
+      "literals": [
+        -18,
+        -14,
+        -5
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C65",
+        "NEEDS_ANY(-18,-14,-5)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_66",
+      "role": "clause_cascade",
+      "literals": [
+        14,
+        -1,
+        6
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C66",
+        "NEEDS_ANY(+14,-1,+6)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_67",
+      "role": "clause_cascade",
+      "literals": [
+        14,
+        8,
+        9
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C67",
+        "NEEDS_ANY(+14,+8,+9)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_68",
+      "role": "clause_cascade",
+      "literals": [
+        -4,
+        -13,
+        -2
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C68",
+        "NEEDS_ANY(-4,-13,-2)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_69",
+      "role": "clause_cascade",
+      "literals": [
+        12,
+        10,
+        -8
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C69",
+        "NEEDS_ANY(+12,+10,-8)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_70",
+      "role": "clause_cascade",
+      "literals": [
+        -7,
+        13,
+        11
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C70",
+        "NEEDS_ANY(-7,+13,+11)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_71",
+      "role": "clause_cascade",
+      "literals": [
+        -9,
+        12,
+        17
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C71",
+        "NEEDS_ANY(-9,+12,+17)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_72",
+      "role": "clause_cascade",
+      "literals": [
+        -11,
+        -1,
+        -4
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C72",
+        "NEEDS_ANY(-11,-1,-4)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_73",
+      "role": "clause_cascade",
+      "literals": [
+        2,
+        -4,
+        14
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C73",
+        "NEEDS_ANY(+2,-4,+14)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_74",
+      "role": "clause_cascade",
+      "literals": [
+        14,
+        -17,
+        -4
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C74",
+        "NEEDS_ANY(+14,-17,-4)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_75",
+      "role": "clause_cascade",
+      "literals": [
+        -7,
+        -9,
+        2
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C75",
+        "NEEDS_ANY(-7,-9,+2)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_76",
+      "role": "clause_cascade",
+      "literals": [
+        17,
+        18,
+        7
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C76",
+        "NEEDS_ANY(+17,+18,+7)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_77",
+      "role": "clause_cascade",
+      "literals": [
+        11,
+        20,
+        4
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C77",
+        "NEEDS_ANY(+11,+20,+4)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_78",
+      "role": "clause_cascade",
+      "literals": [
+        -17,
+        10,
+        -14
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C78",
+        "NEEDS_ANY(-17,+10,-14)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_79",
+      "role": "clause_cascade",
+      "literals": [
+        10,
+        18,
+        -5
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C79",
+        "NEEDS_ANY(+10,+18,-5)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_80",
+      "role": "clause_cascade",
+      "literals": [
+        -13,
+        6,
+        10
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C80",
+        "NEEDS_ANY(-13,+6,+10)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_81",
+      "role": "clause_cascade",
+      "literals": [
+        10,
+        -20,
+        -7
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C81",
+        "NEEDS_ANY(+10,-20,-7)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_82",
+      "role": "clause_cascade",
+      "literals": [
+        -20,
+        11,
+        -15
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C82",
+        "NEEDS_ANY(-20,+11,-15)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_83",
+      "role": "clause_cascade",
+      "literals": [
+        -7,
+        17,
+        -16
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C83",
+        "NEEDS_ANY(-7,+17,-16)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_84",
+      "role": "clause_cascade",
+      "literals": [
+        -10,
+        -17,
+        11
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C84",
+        "NEEDS_ANY(-10,-17,+11)"
+      ]
+    },
+    {
+      "column_id": "CLAUSE_85",
+      "role": "clause_cascade",
+      "literals": [
+        -10,
+        8,
+        7
+      ],
+      "cards_bottom_to_top": [
+        "FOUNDATION_KEY_C85",
+        "NEEDS_ANY(-10,+8,+7)"
+      ]
+    }
+  ]
+}

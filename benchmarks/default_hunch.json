@@ -1,0 +1,14 @@
+{
+  "title": "Single-Peek Undo vs. 4.267 Rigged Solitaire Deadlocks",
+  "plain_english_hypothesis": "Test whether rigged 3-SAT Solitaire card gadgets fail via circular multi-column locks that even a single Undo peek cannot untangle, unlike natural Grandmaster random shuffles.",
+  "experiment_lane": "solitaire_vs_wild_phase_transition",
+  "shards": 20,
+  "n_vars": 50,
+  "alpha_min": 3.5,
+  "alpha_max": 5.0,
+  "ensemble_compare": [
+    "wild_3sat",
+    "quiet13_planted",
+    "natural_klondike_outliers"
+  ]
+}

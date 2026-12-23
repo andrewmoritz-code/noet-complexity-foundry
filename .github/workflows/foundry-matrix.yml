@@ -3,20 +3,36 @@ name: Noet Complexity Foundry — Sharded C + Kissat + Lean 4 Pipeline
 on:
   workflow_dispatch:
     inputs:
+      job_id:
+        description: "Job ID from Foundry — Control & Readings (e.g. FOUNDRY-001)"
+        required: false
+        default: "MANUAL-RUN"
+        type: string
+      source_agent:
+        description: "Requesting agent (Rook, Gage, Manual)"
+        required: false
+        default: "Manual"
+        type: string
       experiment_lane:
         description: "Experiment lane to execute"
         required: true
-        default: "all"
+        default: "solitaire_kissat_matrix"
         type: choice
         options:
-          - all
-          - mcsp_5bit_sieve
           - solitaire_kissat_matrix
+          - python_c_batch
+          - mcsp_5bit_sieve
           - lean4_proof_gate
+          - all
       vars_count:
-        description: "3-SAT variable count for Solitaire CNF round-trip"
+        description: "3-SAT variable count or numerical scale parameter"
         required: false
-        default: "60"
+        default: "120"
+        type: string
+      params_json:
+        description: "Clean-room JSON parameters (math/preset settings only)"
+        required: false
+        default: '{"alpha":4.267,"time_limit":60}'
         type: string
 
 permissions:
@@ -25,7 +41,7 @@ permissions:
 
 jobs:
   mcsp-orbit-sieve:
-    if: ${{ github.event.inputs.experiment_lane == '' || github.event.inputs.experiment_lane == 'all' || github.event.inputs.experiment_lane == 'mcsp_5bit_sieve' }}
+    if: ${{ github.event.inputs.experiment_lane == 'all' || github.event.inputs.experiment_lane == 'mcsp_5bit_sieve' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -49,9 +65,9 @@ jobs:
             orbits_5bit.csv.zst
 
   solitaire-kissat-shards:
-    if: ${{ github.event.inputs.experiment_lane == '' || github.event.inputs.experiment_lane == 'all' || github.event.inputs.experiment_lane == 'solitaire_kissat_matrix' }}
+    if: ${{ github.event.inputs.experiment_lane == 'all' || github.event.inputs.experiment_lane == 'solitaire_kissat_matrix' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -61,24 +77,43 @@ jobs:
       - name: Build Kissat Pure-C SAT Solver
         run: |
           git clone --depth 1 https://github.com/arminbiere/kissat.git /tmp/kissat
-          cd /tmp/kissat && ./configure && make -j$(nproc)
-          cp /tmp/kissat/build/kissat ./kissat
+          (cd /tmp/kissat && ./configure && make -j"$(nproc)")
+          cp /tmp/kissat/build/kissat "$GITHUB_WORKSPACE/kissat"
+          chmod +x "$GITHUB_WORKSPACE/kissat"
       - name: Compile & Solve Wild vs. Quiet-13 Solitaire Round-Trip Shard ${{ matrix.shard }}
+        env:
+          RAW_VARS: ${{ github.event.inputs.vars_count || '120' }}
+          PARAMS_JSON: ${{ github.event.inputs.params_json || '{"alpha":4.267,"time_limit":60}' }}
+          SHARD_ID: ${{ matrix.shard }}
         run: |
-          NVARS="${{ github.event.inputs.vars_count || '60' }}"
-          mkdir -p "results_shard_${{ matrix.shard }}"
+          eval "$(python3 - << 'PY'
+          import json, os
+          try:
+              p = json.loads(os.environ.get("PARAMS_JSON", "{}") or "{}")
+              if not isinstance(p, dict): p = {}
+          except Exception:
+              p = {}
+          nvars = max(10, min(2000, int(float(os.environ.get("RAW_VARS", "120") or 120))))
+          alpha = max(1.0, min(10.0, float(p.get("alpha", 4.267))))
+          tlim = max(5, min(300, int(p.get("time_limit", 60))))
+          sbase = int(p.get("seed_base", 1000))
+          print(f"NVARS={nvars}\nALPHA={alpha}\nTLIM={tlim}\nSBASE={sbase}")
+          PY
+          )"
+          OUT_DIR="results_shard_${SHARD_ID}"
+          mkdir -p "$OUT_DIR"
           for MODE in wild quiet13; do
             python3 scripts/solitaire_gadget_compiler.py \
-              --vars "$NVARS" --alpha 4.267 --mode "$MODE" \
-              --seed $((1000 + ${{ matrix.shard }})) \
+              --vars "$NVARS" --alpha "$ALPHA" --mode "$MODE" \
+              --seed $((SBASE + SHARD_ID)) \
               --out-deal "/tmp/${MODE}_deal.json" \
               --out-cnf "/tmp/${MODE}_roundtrip.cnf"
-            if [ "${{ matrix.shard }}" = "0" ]; then
-              cp "/tmp/${MODE}_deal.json" "results_shard_${{ matrix.shard }}/${MODE}_deal.json"
+            if [ "$SHARD_ID" = "0" ]; then
+              cp "/tmp/${MODE}_deal.json" "${OUT_DIR}/${MODE}_deal.json"
             fi
             set +e
-            ./kissat --time=60 "/tmp/${MODE}_roundtrip.cnf" \
-              > "results_shard_${{ matrix.shard }}/${MODE}_kissat.log"
+            "$GITHUB_WORKSPACE/kissat" -n -s --time="$TLIM" "/tmp/${MODE}_roundtrip.cnf" \
+              > "${OUT_DIR}/${MODE}_kissat.log" 2>&1
             set -e
           done
       - name: Stage Temporary Shard Logs
@@ -88,8 +123,35 @@ jobs:
           retention-days: 1
           path: results_shard_${{ matrix.shard }}/
 
+  python-c-batch-shards:
+    if: ${{ github.event.inputs.experiment_lane == 'python_c_batch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run C-Accelerated Batch Shard ${{ matrix.shard }}
+        env:
+          RAW_SCALE: ${{ github.event.inputs.vars_count || '60' }}
+          PARAMS_JSON: ${{ github.event.inputs.params_json || '{}' }}
+        run: |
+          SCALE="$(python3 -c 'import os; print(max(1, int(float(os.environ.get("RAW_SCALE","60") or 60))))')"
+          mkdir -p "batch_shard_${{ matrix.shard }}"
+          python3 scripts/python_c_batch_runner.py \
+            --shard "${{ matrix.shard }}" --shards 20 --scale "$SCALE" \
+            --out "batch_shard_${{ matrix.shard }}/batch_out.json"
+      - name: Stage Temporary Batch Shard
+        uses: actions/upload-artifact@v4
+        with:
+          name: _tmp-batch-${{ matrix.shard }}
+          retention-days: 1
+          path: batch_shard_${{ matrix.shard }}/
+
   lean4-proof-gate:
-    if: ${{ github.event.inputs.experiment_lane == '' || github.event.inputs.experiment_lane == 'all' || github.event.inputs.experiment_lane == 'lean4_proof_gate' }}
+    if: ${{ github.event.inputs.experiment_lane == 'all' || github.event.inputs.experiment_lane == 'lean4_proof_gate' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -105,7 +167,7 @@ jobs:
 
   consolidate-readout:
     if: always()
-    needs: [mcsp-orbit-sieve, solitaire-kissat-shards, lean4-proof-gate]
+    needs: [mcsp-orbit-sieve, solitaire-kissat-shards, python-c-batch-shards, lean4-proof-gate]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -115,24 +177,40 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: all_artifacts
-      - name: Build Single Readout & Print to GitHub Summary Page
+      - name: Build Consolidated Readout & Per-Job Receipt
         env:
+          JOB_ID: ${{ github.event.inputs.job_id || 'MANUAL-RUN' }}
+          SOURCE_AGENT: ${{ github.event.inputs.source_agent || 'Manual' }}
+          LANE: ${{ github.event.inputs.experiment_lane || 'solitaire_kissat_matrix' }}
+          VARS_COUNT: ${{ github.event.inputs.vars_count || '120' }}
+          PARAMS_JSON: ${{ github.event.inputs.params_json || '{}' }}
+          RUN_ID: ${{ github.run_id }}
+          REPO_SLUG: ${{ github.repository }}
           LEAN_RESULT: ${{ needs.lean4-proof-gate.result }}
           MCSP_RESULT: ${{ needs.mcsp-orbit-sieve.result }}
           SHARDS_RESULT: ${{ needs.solitaire-kissat-shards.result }}
-          VARS_COUNT: ${{ github.event.inputs.vars_count || '60' }}
+          BATCH_RESULT: ${{ needs.python-c-batch-shards.result }}
         run: |
-          mkdir -p all_artifacts readout_bundle results
+          mkdir -p all_artifacts readout_bundle results/jobs
           python3 - << 'PY'
           import json, os, re, statistics
           from datetime import datetime, timezone
           from pathlib import Path
 
           root = Path("all_artifacts")
-          lean_res = os.environ.get("LEAN_RESULT", "unknown")
-          mcsp_res = os.environ.get("MCSP_RESULT", "unknown")
-          shards_res = os.environ.get("SHARDS_RESULT", "unknown")
-          vars_cnt = os.environ.get("VARS_COUNT", "60")
+          raw_job_id = os.environ.get("JOB_ID", "MANUAL-RUN").strip() or "MANUAL-RUN"
+          safe_job_id = re.sub(r"[^A-Za-z0-9_.-]", "_", raw_job_id)[:48]
+          source_agent = os.environ.get("SOURCE_AGENT", "Manual").strip() or "Manual"
+          lane = os.environ.get("LANE", "solitaire_kissat_matrix")
+          vars_cnt = os.environ.get("VARS_COUNT", "120")
+          run_url = f"https://github.com/{os.environ.get('REPO_SLUG','')}/actions/runs/{os.environ.get('RUN_ID','')}"
+
+          gates = {
+              "lean4": os.environ.get("LEAN_RESULT", "skipped"),
+              "mcsp_5bit": os.environ.get("MCSP_RESULT", "skipped"),
+              "solitaire_shards": os.environ.get("SHARDS_RESULT", "skipped"),
+              "python_c_batch": os.environ.get("BATCH_RESULT", "skipped"),
+          }
 
           def parse_log(p: Path):
               txt = p.read_text(errors="replace")
@@ -159,7 +237,7 @@ jobs:
               rec["shard"] = int(m_sh.group(1)) if m_sh else 0
               (wild_rows if lp.name.startswith("wild_") else q13_rows).append(rec)
 
-          def summarize(rows):
+          def summarize_sat(rows):
               if not rows:
                   return {"shards": 0}
               def st(k):
@@ -188,38 +266,109 @@ jobs:
           for o5 in sorted(root.rglob("orbits_5bit_count.txt"))[:1]:
               mcsp_meta["orbits_5bit"] = int(o5.read_text().strip())
 
-          q_sum, w_sum = summarize(q13_rows), summarize(wild_rows)
+          # Aggregate python_c_batch shards if present
+          batch_shards = [json.loads(bp.read_text()) for bp in sorted(root.rglob("batch_out.json"))]
+          batch_summary = {}
+          if batch_shards:
+              preset = batch_shards[0].get("preset", "unknown")
+              batch_summary["preset"] = preset
+              batch_summary["shards"] = len(batch_shards)
+              if preset == "binomial_step_monte_carlo":
+                  by_n = {}
+                  for sh in batch_shards:
+                      for pt in sh.get("curve", []):
+                          by_n.setdefault(pt["n_units"], []).append(pt)
+                  agg_curve = []
+                  for n_u in sorted(by_n):
+                      pts = by_n[n_u]
+                      agg_curve.append({
+                          "n_units": n_u,
+                          "steps": pts[0]["steps"],
+                          "mean_net": round(statistics.mean(x["mean_net"] for x in pts), 4),
+                          "p05_net": round(statistics.mean(x["p05_net"] for x in pts), 4),
+                          "median_net": round(statistics.mean(x["median_net"] for x in pts), 4),
+                          "p95_net": round(statistics.mean(x["p95_net"] for x in pts), 4),
+                          "loss_prob": round(statistics.mean(x["loss_prob"] for x in pts), 6),
+                      })
+                  batch_summary["total_trials_per_point"] = sum(s.get("trials_per_shard", 0) for s in batch_shards)
+                  batch_summary["curve"] = agg_curve
+              elif preset == "poisson_series_mc":
+                  batch_summary["total_trials"] = sum(s.get("trials", 0) for s in batch_shards)
+                  batch_summary["a_win_prob"] = round(statistics.mean(s["a_win_prob"] for s in batch_shards), 6)
+                  batch_summary["mean_series_length"] = round(statistics.mean(s["mean_series_length"] for s in batch_shards), 4)
+              else:
+                  batch_summary["points"] = sorted(
+                      [{"shard": s["shard"], "alpha": s.get("alpha"), "solved": s.get("solved"),
+                        "instances": s.get("instances"), "mean_flips": s.get("mean_flips")} for s in batch_shards],
+                      key=lambda x: x["shard"]
+                  )
+
+          q_sum, w_sum = summarize_sat(q13_rows), summarize_sat(wild_rows)
           ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+          summary_parts = [f"[{safe_job_id} | {lane}]"]
+          if q_sum.get("shards", 0) > 0:
+              qd = (q_sum.get("decisions") or {}).get("median", "N/A")
+              wd = (w_sum.get("decisions") or {}).get("median", "N/A")
+              summary_parts.append(
+                  f"20-shard Solitaire Kissat ({deal_meta.get('n_vars', vars_cnt)}v / {deal_meta.get('total_cards', '?')} cards): "
+                  f"Quiet-13 {q_sum['sat']}/{q_sum['shards']} SAT (med {qd} dec) vs "
+                  f"Wild {w_sum['sat']} SAT / {w_sum['unsat']} UNSAT / {w_sum['timeout']} TO (med {wd} dec)."
+              )
+          if mcsp_meta:
+              summary_parts.append(
+                  f"MCSP C sieve: 4-bit={mcsp_meta.get('orbits_4bit')} orbits, 5-bit={mcsp_meta.get('orbits_5bit')} orbits."
+              )
+          if batch_summary:
+              pr = batch_summary.get("preset")
+              if pr == "binomial_step_monte_carlo":
+                  best = max(batch_summary["curve"], key=lambda r: r["mean_net"])
+                  summary_parts.append(
+                      f"20-shard C Monte Carlo ({batch_summary['total_trials_per_point']:,} trials/step): "
+                      f"peak mean_net={best['mean_net']} at n_units={best['n_units']} (steps={best['steps']}, loss_prob={best['loss_prob']:.3f})."
+                  )
+              elif pr == "poisson_series_mc":
+                  summary_parts.append(
+                      f"20-shard C Poisson Series ({batch_summary['total_trials']:,} series): "
+                      f"A win_prob={batch_summary['a_win_prob']:.4f}, mean_games={batch_summary['mean_series_length']}."
+                  )
+              else:
+                  summary_parts.append(f"20-shard WalkSAT phase sweep completed across {len(batch_summary.get('points', []))} alpha points.")
+          if gates["lean4"] not in ("skipped", "unknown"):
+              summary_parts.append(f"Lean 4 proof gate: {gates['lean4']}.")
+          plain_summary = " ".join(summary_parts)
+
           report = {
+              "job_id": safe_job_id,
+              "source_agent": source_agent,
+              "experiment_lane": lane,
               "generated_at": ts,
-              "gates": {"lean4": lean_res, "mcsp_5bit": mcsp_res, "solitaire_shards": shards_res},
+              "run_url": run_url,
+              "plain_summary": plain_summary,
+              "gates": gates,
               "mcsp": mcsp_meta,
               "deal": deal_meta,
               "quiet13": q_sum,
               "wild": w_sum,
-              "per_shard_quiet13": sorted(q13_rows, key=lambda r: r["shard"]),
-              "per_shard_wild": sorted(wild_rows, key=lambda r: r["shard"]),
+              "batch": batch_summary,
           }
-          Path("readout_bundle/foundry_readout.json").write_text(json.dumps(report, indent=2))
+          report_json = json.dumps(report, indent=2)
+          Path("readout_bundle/foundry_readout.json").write_text(report_json)
 
           md = [
-              "# Noet Complexity Foundry — Single Run Readout",
-              f"**Generated:** {ts} | **Variables:** `{deal_meta.get('n_vars', vars_cnt)}` | "
-              f"**Solitaire Board:** `{deal_meta.get('total_cards', 'N/A')}` cards / `{deal_meta.get('n_columns', 'N/A')}` columns",
+              f"# Foundry Readout — `{safe_job_id}`",
+              f"**Generated:** {ts} | **Agent:** `{source_agent}` | **Lane:** `{lane}` | [GitHub Run]({run_url})",
               "",
-              "## 1. Pipeline Gates",
-              f"- **Lean 4 Proof Gate:** `{lean_res}`",
-              f"- **5-Bit MCSP Sieve:** `{mcsp_res}` (4-bit shapes: `{mcsp_meta.get('orbits_4bit', 'skipped')}` | 5-bit shapes: `{mcsp_meta.get('orbits_5bit', 'skipped')}`)",
-              f"- **20-Shard Solitaire SAT Matrix:** `{shards_res}`",
+              f"**Plain Summary:** {plain_summary}",
               "",
-              "## 2. Kissat Solver Scoreboard (All Shards Combined)",
-              "| Deal Type | Shards | Winnable (SAT) | Deadlocked (UNSAT) | Timeout | Median Decisions (Min–Max) | Median Conflicts (Min–Max) | Median Time |",
-              "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
           ]
-          for label, s in [("Quiet-13 (Backwards Planted)", q_sum), ("Wild (Random 4.267 Cliff)", w_sum)]:
-              if s.get("shards", 0) == 0:
-                  md.append(f"| **{label}** | 0 | - | - | - | - | - | - |")
-              else:
+          if q_sum.get("shards", 0) > 0:
+              md.extend([
+                  "## Kissat 20-Shard Solitaire Scoreboard",
+                  "| Deal Type | Shards | Winnable (SAT) | Deadlocked (UNSAT) | Timeout | Median Decisions (Min–Max) | Median Conflicts (Min–Max) | Median Time |",
+                  "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+              ])
+              for label, s in [("Quiet-13 (Backwards Planted)", q_sum), ("Wild (Random 4.267 Cliff)", w_sum)]:
                   dc = s["decisions"] or {"median": "-", "min": "-", "max": "-"}
                   cf = s["conflicts"] or {"median": "-", "min": "-", "max": "-"}
                   tm = s["seconds"] or {"median": "-"}
@@ -227,39 +376,55 @@ jobs:
                       f"| **{label}** | {s['shards']} | {s['sat']} | {s['unsat']} | {s['timeout']} | "
                       f"{dc['median']} ({dc['min']}–{dc['max']}) | {cf['median']} ({cf['min']}–{cf['max']}) | {tm['median']}s |"
                   )
-
-          compact_paste = {k: report[k] for k in ("generated_at", "gates", "mcsp", "deal", "quiet13", "wild")}
-          md.extend([
-              "",
-              "## 3. Copy-Paste Block for Rook (Click Copy Icon Top-Right)",
-              "```json",
-              json.dumps(compact_paste, indent=2),
-              "```",
-          ])
+              md.append("")
+          if batch_summary.get("curve"):
+              md.extend([
+                  "## 20-Shard C Monte Carlo Step Curve",
+                  "| n_units | Steps | Mean Net | P05 Net | Median Net | P95 Net | Loss Prob |",
+                  "| :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+              ])
+              for r in batch_summary["curve"]:
+                  md.append(
+                      f"| {r['n_units']} | {r['steps']} | {r['mean_net']} | {r['p05_net']} | "
+                      f"{r['median_net']} | {r['p95_net']} | {r['loss_prob']} |"
+                  )
+              md.append("")
           md_text = "\n".join(md) + "\n"
           Path("readout_bundle/foundry_readout.md").write_text(md_text)
+          Path("results/latest_readout.json").write_text(report_json)
+          Path("results/latest_readout.md").write_text(md_text)
+          Path(f"results/jobs/{safe_job_id}.json").write_text(report_json)
+          Path(f"results/jobs/{safe_job_id}.md").write_text(md_text)
+          gh_env = os.environ.get("GITHUB_ENV")
+          if gh_env:
+              with open(gh_env, "a") as ef:
+                  ef.write(f"SAFE_JOB_ID={safe_job_id}\n")
           PY
           if [ -f all_artifacts/_tmp-mcsp-summary/orbits_5bit.csv.zst ]; then
             cp all_artifacts/_tmp-mcsp-summary/orbits_5bit.csv.zst readout_bundle/
           fi
           cat readout_bundle/foundry_readout.md >> "$GITHUB_STEP_SUMMARY"
-          cp readout_bundle/foundry_readout.md results/latest_readout.md
-          cp readout_bundle/foundry_readout.json results/latest_readout.json
-      - name: Upload ONE Consolidated Readout Bundle
+      - name: Upload Consolidated Readout Bundle
         uses: actions/upload-artifact@v4
         with:
-          name: foundry-single-readout
+          name: foundry-readout-${{ env.SAFE_JOB_ID || github.run_id }}
+          retention-days: 7
           path: readout_bundle/
-      - name: Save Latest Readout to results/ Folder & Delete Temp Shard Zips
+      - name: Commit Per-Job & Latest Readout to results/ & Purge Temp Shards
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JOB_ID: ${{ github.event.inputs.job_id || 'MANUAL-RUN' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results/latest_readout.md results/latest_readout.json
-          git diff --cached --quiet || git commit -m "Update latest consolidated Foundry readout"
-          git pull --rebase origin main || true
-          git push origin main || true
+          git add results/
+          if ! git diff --cached --quiet; then
+            git commit -m "Foundry readout: ${JOB_ID}"
+            for TRY in 1 2 3; do
+              git pull --rebase origin main && git push origin main && break
+              sleep 2
+            done
+          fi
           gh api --paginate "/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
             --jq '.artifacts[] | select(.name | startswith("_tmp-")) | .id' | while read -r ART_ID; do
               if [ -n "$ART_ID" ]; then

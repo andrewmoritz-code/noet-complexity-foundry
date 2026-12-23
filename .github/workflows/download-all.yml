@@ -1,8 +1,0 @@
-- name: Download all artifacts
-  uses: actions/download-artifact@v8
-jobs:
-  pack-all:
-    needs: [build-one, build-two]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v8
